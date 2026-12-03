@@ -2,9 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://galere-academy.goatcounter.com; media-src 'self' blob:; connect-src 'self' blob: https://galere-academy.goatcounter.com; font-src 'self'; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Galère Academy</title>
-<meta name="description" content="L'appli des 17-21 ans pour s'y retrouver dans ses papiers, ses droits et ses rendez-vous. Gratuite, sans compte, tes infos restent sur ton téléphone.">
+<meta name="description" content="L'appli des 17-21 ans pour s'y retrouver dans ses papiers, ses droits et ses rendez-vous. Gratuite, sans inscription en ligne, tes infos restent sur ton téléphone, protégées par ton code.">
 <meta name="theme-color" content="#15213b">
 <link rel="canonical" href="https://galere-academy.fr/app/">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -15,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="Galère Academy">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>/* compteur de visites anonyme, sans cookie (GoatCounter) */(function(){if(location.hostname!=="galere-academy.fr")return;try{if(localStorage.getItem("skipgc")==="t")return;}catch(e){}window.gcQ=window.gcQ||[];var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://galere-academy.goatcounter.com/count");s.setAttribute("data-goatcounter-settings",'{"no_onload":true}');s.onload=function(){window.gcFlush=function(){var q=window.gcQ;while(q.length){var x=q.shift();try{window.goatcounter.count(x.event?{path:x.path,title:x.path,event:true}:{path:x.path});}catch(e){}}};window.gcFlush();};document.head.appendChild(s);})();</script>
+<script>/* compteur de visites anonyme, sans cookie (GoatCounter) */(function(){if(location.hostname!=="galere-academy.fr")return;try{if(localStorage.getItem("skipgc")==="t")return;}catch(e){}window.gcQ=window.gcQ||[];var s=document.createElement("script");s.async=true;s.src="/js/count.js";s.setAttribute("data-goatcounter","https://galere-academy.goatcounter.com/count");s.setAttribute("data-goatcounter-settings",'{"no_onload":true}');s.onload=function(){window.gcFlush=function(){var q=window.gcQ;while(q.length){var x=q.shift();try{window.goatcounter.count(x.event?{path:x.path,title:x.path,event:true}:{path:x.path});}catch(e){}}};window.gcFlush();};document.head.appendChild(s);})();</script>
 </head>
 <body>
 
@@ -282,9 +283,26 @@ form.rf input,form.rf select,form.rf textarea{font:inherit;color:var(--ink);back
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{from{transform:scale(.6) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-4deg);opacity:1}}
 .verdict .stamp{animation:pop .25s ease-out}
+/* Verrouillage, mode découverte, liens légaux (décembre 2026) */
+.lockscreen{padding-top:24px}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.codes{grid-template-columns:1fr}}
+.codes .pin,.lockpin{letter-spacing:.3em;font-size:1.35rem}
+.modebar{max-width:760px;margin:12px auto 0;background:var(--marker);color:var(--marker-ink);border-radius:var(--r);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;font-weight:700;font-size:.9rem}
+.modebar button{border:0;border-radius:10px;background:#15213b;color:#fff;padding:8px 12px;font-weight:700}
+footer.legal{max-width:760px;margin:0 auto;padding:4px 0 14px;text-align:center;font-size:.82rem;color:var(--muted)}
+footer.legal a{color:inherit}
+.accept{border-left:4px solid var(--ink);background:var(--accent-soft);border-radius:0 var(--r) var(--r) 0;padding:12px 14px;font-weight:700}
+.accept a{color:inherit}
+.legalview{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.legalview .vt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--surface)}
+.legalview iframe{flex:1;border:0;width:100%;background:var(--bg)}
+.legalview button{border:0;border-radius:10px;background:var(--ink);color:var(--bg);padding:10px 14px;font-weight:700}
 </style>
 
+<div class="modebar" id="modebar" hidden><span>👀 Mode découverte : rien n'est enregistré sur ce téléphone.</span><button type="button" data-goacc>Créer mon compte local</button></div>
 <div class="wrap" id="app"></div>
+<footer class="legal" id="legal"><a href="../cgu.html" data-legal="cgu">Conditions d'utilisation</a> · <a href="../mentions-legales.html" data-legal="ml">Mentions légales et confidentialité</a></footer>
 
 <nav class="tabs" aria-label="Menu">
   <div class="in">
@@ -727,14 +745,117 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
 (function(){
   const $app = document.getElementById("app");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const KEY = "galere-academy-v1";
-  let st = {checks:{}, contacts:{}, budget:{}, best:{}};
-  try{ const s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s) st = Object.assign(st, s); }catch(e){}
-  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+  // ---------- STOCKAGE CHIFFRÉ ET VERROUILLAGE (décembre 2026)
+  // Toutes les infos du jeune sont chiffrées (AES-GCM 256) avec une clé tirée de son code (PBKDF2-SHA256, 310 000 itérations).
+  // La clé n'existe qu'en mémoire, tant que l'appli est ouverte. Rien n'est envoyé.
+  const KEY = "galere-academy-v1";      // ancien format, en clair : migré puis effacé
+  const EK = "galere-academy-v2";       // nouveau format, chiffré
+  const PK = "galere-academy-pref";     // réglages sans donnée personnelle (taille du texte, écran d'installation vu, mode découverte)
+  const CGU_V = "2026-12";              // version des conditions d'utilisation acceptées
+  const LOCK_HIDDEN = 5*60*1000, LOCK_IDLE = 15*60*1000;
+  const BLANK = () => ({checks:{}, contacts:{}, budget:{}, best:{}});
+  let st = BLANK(), appKey = null, mode = "new";   // modes : new, legacy, locked, open, decouverte
+  let pref = {}; try{ pref = JSON.parse(localStorage.getItem(PK) || "{}") || {}; }catch(e){ pref = {}; }
+  const savePref = () => { try{ localStorage.setItem(PK, JSON.stringify(pref)); }catch(e){} };
+  const envelope = () => { try{ return JSON.parse(localStorage.getItem(EK) || "null"); }catch(e){ return null; } };
+  let legacy = null; try{ legacy = JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){}
+  if(envelope()) mode = "locked";
+  else if(legacy){ mode = "legacy"; st = Object.assign(BLANK(), legacy); if(legacy.fz && !pref.fz){ pref.fz = legacy.fz; savePref(); } }
+  else if(pref.decouverte) mode = "decouverte";
+  const cryptoOK = () => { try{ return !!(window.crypto && crypto.subtle && window.TextEncoder); }catch(e){ return false; } };
+  async function sealWith(key, env){
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, enc.encode(JSON.stringify(st)));
+    const e = Object.assign({}, env, {iv:b64(iv), data:b64(c)});
+    localStorage.setItem(EK, JSON.stringify(e));
+    return e;
+  }
+  async function openWith(key, env){ return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(env.iv)}, key, unb64(env.data)))); }
+  let saving = Promise.resolve(), queued = false;
+  const save = () => {
+    if(mode !== "open" || !appKey || queued) return;   // mode découverte : rien n'est enregistré
+    queued = true;
+    saving = saving.then(async () => { queued = false; const k = appKey, env = envelope(); if(k && env) await sealWith(k, env); }).catch(() => {});
+  };
+  async function createAccount(code, data){
+    try{
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const k = await deriveKey(code, salt);
+      Object.assign(st, data, {onboarded:true});
+      const env = {app:"galere-academy", v:2, kdf:"PBKDF2-SHA256", it:310000, salt:b64(salt), cgu:{v:CGU_V, le:new Date().toISOString()}};
+      await sealWith(k, env);
+      const back = await openWith(k, envelope());      // on relit et on déchiffre avant d'effacer l'ancien format
+      if(JSON.stringify(back) !== JSON.stringify(st)) throw new Error("verif");
+      appKey = k; mode = "open";
+    }catch(err){ try{ localStorage.removeItem(EK); }catch(e){} appKey = null; throw err; }
+    try{ localStorage.removeItem(KEY); }catch(e){} legacy = null;
+    pref.decouverte = false; pref.essais = 0; pref.attente = 0; savePref();
+    armIdle();
+  }
+  async function unlock(code){
+    const env = envelope(); if(!env) throw new Error("absent");
+    const k = await deriveKey(code, unb64(env.salt));
+    const data = await openWith(k, env);               // échoue si le code est faux
+    st = Object.assign(BLANK(), data); appKey = k; mode = "open";
+    pref.essais = 0; pref.attente = 0; savePref(); armIdle();
+  }
+  async function changeCode(oldCode, newCode){
+    const env = envelope(), old = appKey;
+    await openWith(await deriveKey(oldCode, unb64(env.salt)), env);   // vérifie le code actuel
+    appKey = null; await saving;                                       // aucune écriture pendant le changement
+    try{
+      const salt = crypto.getRandomValues(new Uint8Array(16)), k = await deriveKey(newCode, salt);
+      await sealWith(k, Object.assign({}, envelope(), {salt:b64(salt)}));
+      await openWith(k, envelope());
+      appKey = k;
+    }catch(err){ appKey = old; throw err; }
+  }
+  let idleT = null, hideT = null, hiddenAt = 0;
+  function armIdle(){ clearTimeout(idleT); if(mode === "open") idleT = setTimeout(lockApp, LOCK_IDLE); }
+  ["pointerdown","keydown","touchstart"].forEach(ev => addEventListener(ev, () => { if(mode === "open") armIdle(); }, {passive:true}));
+  document.addEventListener("visibilitychange", () => {
+    if(document.hidden){ hiddenAt = Date.now(); clearTimeout(hideT); if(mode === "open") hideT = setTimeout(lockApp, LOCK_HIDDEN); }
+    else { clearTimeout(hideT); if(mode === "open" && hiddenAt && Date.now() - hiddenAt >= LOCK_HIDDEN) lockApp(); hiddenAt = 0; }
+  });
+  async function lockApp(){
+    if(mode !== "open") return;
+    clearTimeout(idleT); clearTimeout(hideT);
+    try{ await saving; }catch(e){}
+    appKey = null; st = BLANK(); mode = "locked";
+    try{ vLock(); stopSpeak(); }catch(e){}
+    game = null; openFiche = null; editR = null; calSel = null; calM = null;
+    const lv = document.querySelector(".legalview"); if(lv) lv.remove();
+    route();
+  }
+  async function wipeAll(){
+    try{ vLock(); }catch(e){}
+    appKey = null; st = BLANK(); legacy = null;
+    [KEY, EK, PK, "galere-academy-vault"].forEach(k => { try{ localStorage.removeItem(k); }catch(e){} });
+    try{ await new Promise(res => { const r = indexedDB.deleteDatabase("galere-academy"); r.onsuccess = r.onerror = r.onblocked = () => res(); }); }catch(e){}
+    pref = {}; mode = "new";
+  }
+  const ACC = () => mode === "open";
+  const needAcc = quoi => `<div class="help"><span><b>Crée ton compte local pour enregistrer ${quoi}.</b> En mode découverte, rien n'est gardé sur ce téléphone.</span><button class="btn" type="button" data-goacc style="align-self:flex-start;margin-top:6px">Créer mon compte local</button></div>`;
+  const legalLink = (k, t) => `<a href="../${k === "cgu" ? "cgu" : "mentions-legales"}.html" data-legal="${k}">${t}</a>`;
+  function showLegal(k){
+    const old = document.querySelector(".legalview"); if(old) old.remove();
+    const t = k === "cgu" ? "Conditions d'utilisation" : "Mentions légales et confidentialité";
+    const v = document.createElement("div"); v.className = "legalview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label", t);
+    v.innerHTML = `<div class="vt"><b style="font-family:var(--display)">${t}</b><button type="button">Fermer</button></div><iframe src="../${k === "cgu" ? "cgu" : "mentions-legales"}.html" title="${t}"></iframe>`;
+    document.body.appendChild(v);
+    const b = v.querySelector("button"); b.onclick = () => v.remove(); b.focus();
+  }
+  document.addEventListener("keydown", e => { if(e.key === "Escape"){ const v = document.querySelector(".legalview"); if(v) v.remove(); } });
+  document.addEventListener("click", e => {
+    const l = e.target.closest("[data-legal]");
+    if(l){ e.preventDefault(); showLegal(l.dataset.legal); return; }
+    const a = e.target.closest("[data-goacc]");
+    if(a){ e.preventDefault(); pref.decouverte = false; savePref(); mode = "new"; route(); window.scrollTo(0,0); }
+  });
   // compteur de visites anonyme (GoatCounter, sans cookie) : seulement sur galere-academy.fr
   const skipGc = () => { try{ return localStorage.getItem("skipgc") === "t"; }catch(e){ return false; } };
   const gc = (path, ev) => { if(skipGc()) return; try{ (window.gcQ = window.gcQ || []).push({path, event: !!ev}); if(window.gcFlush) window.gcFlush(); }catch(e){} };
-  const applyFz = () => { try{ document.documentElement.style.setProperty("--fz", st.fz || 1); }catch(e){} };
+  const applyFz = () => { try{ document.documentElement.style.setProperty("--fz", pref.fz || 1); }catch(e){} };
   applyFz();
   setTimeout(() => { if(standalone()) gc("ouverture-appli-installee", 1); }, 0);
   try{ addEventListener("appinstalled", () => gc("installation", 1)); }catch(e){}
@@ -878,49 +999,135 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
     $app.innerHTML = `<section class="hero" style="padding-top:24px">
       <span class="eyebrow">Étape 1 sur 2</span>
       <h1>D'abord, <span class="mk">installe l'appli</span> sur ton téléphone</h1>
-      <p class="lede">Comme ça, elle est sur ton écran d'accueil, comme une vraie appli. C'est gratuit et il n'y a rien à télécharger dans un store.</p></section>
+      <p class="lede">Comme ça, elle est sur ton écran d'accueil, comme une vraie appli. C'est gratuit. Elle n'est pas sur l'App Store ni sur Google Play : elle s'ajoute depuis ton navigateur, sans rien télécharger et sans changer tes réglages de sécurité.</p></section>
       <div class="card instbox">${installHtml(isIOS() ? "ios" : "and")}</div>
+      <div class="note">🛡️ Si on te propose un fichier à installer (.apk) au nom de Galère Academy, ce n'est pas nous : ne l'installe pas.</div>
       <div class="note">⚠️ <b>Installe-la avant de remplir tes infos.</b> Sur iPhone, l'appli de l'écran d'accueil et Safari ne partagent pas leurs données : ce que tu notes dans l'une n'apparaît pas dans l'autre.</div>
       <button class="btn" id="inst-ok">C'est fait, ou je l'ouvre déjà depuis l'icône</button>
       <button class="back" id="inst-later" style="align-self:center">Plus tard</button>`;
     bindInstall($app);
-    const go = () => { st.installSeen = true; save(); route(); };
+    const go = () => { pref.installSeen = true; savePref(); route(); };
     $app.querySelector("#inst-ok").onclick = go; $app.querySelector("#inst-later").onclick = go;
   }
 
-  // ---------- PREMIÈRE OUVERTURE
+  // ---------- PREMIÈRE OUVERTURE : CRÉER MON COMPTE LOCAL (code, âge, conditions d'utilisation)
+  const ageFrom = iso => { if(!iso) return null; const b = new Date(iso+"T12:00"), n = new Date(); if(isNaN(b)) return null; let a = n.getFullYear()-b.getFullYear(); if(n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--; return a; };
+  const weakCode = c => /^(\d)\1+$/.test(c) || "01234567890123456789".includes(c) || "98765432109876543210".includes(c);
+  const MOSAIC = () => `<div class="mosaic">${["sante","caf","impots","banque","logement","emploi","mdph","papiers","droits","qui"].map(k=>ico(k)).join("")}</div>`;
+  const codeFields = (a, b, l1) => `<div class="codes"><label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88rem">${l1}<input class="pin" id="${a}" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12"></label><label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88rem">Je le retape<input class="pin" id="${b}" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12"></label></div>`;
+  const checkNewCode = (c1, c2) => !/^\d{6,12}$/.test(c1) ? "Le code doit faire entre 6 et 12 chiffres." : weakCode(c1) ? "Ce code est trop facile à deviner. Choisis-en un autre." : c1 !== c2 ? "Les deux codes ne sont pas pareils." : "";
   function vBienvenue(){
     document.querySelector("nav.tabs").hidden = true;
+    const mig = mode === "legacy";
     $app.innerHTML = `<section class="hero" style="padding-top:24px">
-      <div class="mosaic">${["sante","caf","impots","banque","logement","emploi","mdph","papiers","droits","qui"].map(k=>ico(k)).join("")}</div>
-      <span class="eyebrow">Étape 2 sur 2 · Bienvenue</span>
-      <h1>Salut ! Moi c'est la <span class="mk">Galère Academy</span>.</h1>
-      <p class="lede">Je t'aide à t'y retrouver dans tes papiers, tes droits et tes rendez-vous. Pour commencer, dis-m'en un peu plus sur toi.</p></section>
-      <form class="card" id="onb" style="gap:14px">
-        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Ton prénom<input type="text" id="ob-prenom" class="search" autocomplete="given-name" placeholder="ex. Inès" value="${esc(st.prenom||"")}"></label>
-        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Ta date de naissance<input type="date" id="ob-naiss" class="search" value="${esc(st.naissance||"")}"><span class="foot" style="font-weight:400">Pour te souhaiter ton anniversaire 🎂 et te dire où tu en es avant tes 18 ans.</span></label>
-        <div style="display:flex;flex-direction:column;gap:4px"><label for="ob-ville" style="font-weight:700">Ta ville</label>${villeInput("ob-ville")}<span class="foot">Pour trouver les accueils les plus proches de chez toi.</span></div>
-        <button class="btn" type="submit">C'est parti</button>
-        <button class="back" type="button" id="ob-skip" style="align-self:center">Passer pour l'instant</button>
-        <p class="foot">Tout ce que tu écris reste sur ce téléphone. Personne d'autre ne le voit, même pas ton référent. Tu peux le modifier plus tard sur l'accueil.</p>
-      </form>`;
+      ${mig ? "" : MOSAIC()}
+      <span class="eyebrow">${mig ? "Nouveau : ton appli se protège avec un code" : (pref.installSeen && !standalone() ? "Étape 2 sur 2 · Bienvenue" : "Bienvenue")}</span>
+      <h1>${mig ? `Choisis ton <span class="mk">code secret</span>` : `Salut ! Moi c'est la <span class="mk">Galère Academy</span>.`}</h1>
+      <p class="lede">${mig ? "Tes infos sont toujours là. Maintenant, elles sont chiffrées sur ce téléphone et l'appli s'ouvre avec un code que toi seul connais." : "Je t'aide à t'y retrouver dans tes papiers, tes droits et tes rendez-vous. Pour commencer, crée ton compte local : il reste sur ce téléphone. Pas de mail, pas d'inscription en ligne."}</p></section>
+      ${cryptoOK() ? "" : `<div class="note" style="border-left-color:var(--ko);background:var(--ko-soft)">⚠️ <b>Ce navigateur ne permet pas de protéger tes infos.</b> Mets-le à jour, ou utilise Chrome (Android) ou Safari (iPhone).</div>`}
+      <form class="card" id="onb" style="gap:14px" novalidate>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Ton prénom <span class="foot" style="font-weight:400">Facultatif</span><input type="text" id="ob-prenom" class="search" autocomplete="given-name" placeholder="ex. Inès" value="${esc(st.prenom||"")}"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700">Ta date de naissance<input type="date" id="ob-naiss" class="search" required value="${esc(st.naissance||"")}"><span class="foot" style="font-weight:400">Pour te dire où tu en es avant tes 18 ans. L'appli est faite pour les 15 ans et plus.</span></label>
+        <div style="display:flex;flex-direction:column;gap:4px"><label for="ob-ville" style="font-weight:700">Ta ville <span class="foot" style="font-weight:400">Facultatif</span></label>${villeInput("ob-ville")}<span class="foot">Pour trouver les accueils les plus proches de chez toi.</span></div>
+        ${codeFields("ob-c1", "ob-c2", "Ton code (6 chiffres ou plus)")}
+        <span class="foot">Ce code ouvre l'appli et chiffre tes infos. <b>Si tu l'oublies, personne ne peut le retrouver</b>, même pas ton référent : note-le dans un endroit sûr.</span>
+        <span class="err" id="ob-err" role="alert"></span>
+        <p class="accept">En créant mon compte local Galère Academy, je déclare avoir pris connaissance et accepter les ${legalLink("cgu", "conditions d'utilisation")} de l'appli.</p>
+        <button class="btn" type="submit" id="ob-go">Créer mon compte local</button>
+        <p class="foot">Tout ce que tu écris reste sur cet appareil, chiffré avec ton code. Personne d'autre ne le voit. ${legalLink("ml", "Confidentialité")}</p>
+      </form>
+      ${mig ? `<button class="back" id="ob-wipe" type="button" style="align-self:center">Je préfère tout effacer de ce téléphone</button>`
+            : `<div class="card" style="gap:8px"><b>Juste regarder ou jouer ?</b><span class="foot">En mode découverte, tu lis les fiches et tu joues, mais rien n'est enregistré. En continuant sans compte, je déclare avoir pris connaissance et accepter les ${legalLink("cgu", "conditions d'utilisation")} de l'appli.</span><button class="btn ghost" type="button" id="ob-skip">Découvrir sans compte</button></div>`}`;
     attachVille($app.querySelector("#ob-ville"), $app.querySelector("#ob-ville-sug"));
-    const done = () => { st.onboarded = true; save(); document.querySelector("nav.tabs").hidden = false; location.hash = "accueil"; route(); };
-    $app.querySelector("#onb").onsubmit = e => { e.preventDefault(); st.prenom = $app.querySelector("#ob-prenom").value.trim(); st.naissance = $app.querySelector("#ob-naiss").value; done(); };
-    $app.querySelector("#ob-skip").onclick = done;
+    const er = $app.querySelector("#ob-err"), go = $app.querySelector("#ob-go"), val = id => $app.querySelector(id).value.trim();
+    $app.querySelector("#onb").onsubmit = async e => {
+      e.preventDefault();
+      const naiss = val("#ob-naiss"), age = ageFrom(naiss), c1 = val("#ob-c1"), c2 = val("#ob-c2");
+      if(age === null){ er.textContent = "Indique ta date de naissance."; return; }
+      if(age < 0 || age > 110){ er.textContent = "Cette date de naissance n'est pas possible. Vérifie-la."; return; }
+      if(age < 15){ vTropJeune(); return; }
+      const pb = checkNewCode(c1, c2); if(pb){ er.textContent = pb; return; }
+      if(!cryptoOK()){ er.textContent = "Ce navigateur ne permet pas de protéger tes infos."; return; }
+      er.textContent = "Création de ton compte…"; go.disabled = true;
+      try{ await createAccount(c1, {prenom: val("#ob-prenom"), naissance: naiss}); }
+      catch(err){ mode = mig ? "legacy" : "new"; go.disabled = false; er.textContent = "Ton compte n'a pas pu être créé sur ce navigateur. Réessaie, ou ouvre l'appli depuis galere-academy.fr."; return; }
+      gc(mig ? "compte-code-ajoute" : "compte-cree", 1);
+      location.hash = "accueil"; route();
+    };
+    const sk = $app.querySelector("#ob-skip"); if(sk) sk.onclick = () => { st = BLANK(); pref.decouverte = true; savePref(); mode = "decouverte"; location.hash = "accueil"; route(); };
+    const wp = $app.querySelector("#ob-wipe"); let armed = false;
+    if(wp) wp.onclick = async () => { if(!armed){ armed = true; wp.textContent = "Toucher encore pour tout effacer (tes infos, ton coffre-fort). Ça ne peut pas être annulé."; return; } await wipeAll(); route(); };
+  }
+  function vTropJeune(){
+    document.querySelector("nav.tabs").hidden = true;
+    const mig = mode === "legacy";
+    if(!mig) st = BLANK();
+    $app.innerHTML = `<section class="hero" style="padding-top:24px"><span class="eyebrow">Galère Academy</span><h1>L'appli est faite pour les <span class="mk">15 ans et plus</span></h1>
+      <p class="lede">Tu ne peux pas encore créer ton compte. Rien n'a été enregistré.</p></section>
+      <div class="card"><p>Pour tes papiers et tes démarches, parles-en à ton référent, à un parent ou à un adulte de confiance. Tu pourras créer ton compte à tes 15 ans.</p>
+        <span class="foot">Tu peux quand même lire les fiches et jouer, sans rien enregistrer.</span>
+        <button class="btn ghost" type="button" id="tj-dec">Lire les fiches sans rien enregistrer</button>
+        ${mig ? `<button class="btn ghost" type="button" id="tj-wipe">Effacer les infos déjà notées sur ce téléphone</button>` : ""}
+        <button class="back" type="button" id="tj-back">‹ Je me suis trompé de date</button></div>`;
+    $app.querySelector("#tj-dec").onclick = () => { if(!mig){ pref.decouverte = true; savePref(); } mode = "decouverte"; st = mig ? BLANK() : st; location.hash = "accueil"; route(); };
+    $app.querySelector("#tj-back").onclick = () => route();
+    const w = $app.querySelector("#tj-wipe"); if(w) w.onclick = async () => { await wipeAll(); route(); };
+    gc("/app/moins-de-15-ans");
+  }
+  // ---------- APPLI VERROUILLÉE
+  function vVerrou(){
+    document.querySelector("nav.tabs").hidden = true;
+    $app.innerHTML = `<section class="hero lockscreen">${MOSAIC()}<span class="eyebrow">Galère Academy</span><h1>Ton appli est <span class="mk">verrouillée</span></h1><p class="lede">Tape ton code pour l'ouvrir.</p></section>
+      <form class="card" id="lk" style="gap:12px" novalidate>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88rem">Mon code<input class="pin lockpin" id="lk-code" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12"></label>
+        <span class="err" id="lk-err" role="alert"></span>
+        <button class="btn" type="submit" id="lk-go">Ouvrir</button>
+      </form>
+      <button class="back" type="button" id="lk-forgot" style="align-self:center">J'ai oublié mon code</button>
+      <p class="foot" style="text-align:center">L'appli se verrouille toute seule après 5 minutes en arrière-plan ou 15 minutes sans l'utiliser.</p>`;
+    const input = $app.querySelector("#lk-code"), er = $app.querySelector("#lk-err"), go = $app.querySelector("#lk-go");
+    const wait = () => Math.max(0, (pref.attente || 0) - Date.now());
+    const tick = () => { const w = wait(); if(!document.getElementById("lk")) return; if(w > 0){ go.disabled = true; er.textContent = `Trop d'essais. Attends ${Math.ceil(w/1000)} secondes.`; setTimeout(tick, 1000); } else { go.disabled = false; if(er.textContent.startsWith("Trop")) er.textContent = ""; } };
+    tick();
+    try{ input.focus({preventScroll:true}); }catch(e){}
+    $app.querySelector("#lk").onsubmit = async e => {
+      e.preventDefault(); if(wait() > 0) return;
+      const c = input.value.trim(); if(!c) return;
+      er.textContent = "Ouverture…"; go.disabled = true;
+      try{ await unlock(c); }
+      catch(err){
+        pref.essais = (pref.essais || 0) + 1;
+        if(pref.essais >= 5) pref.attente = Date.now() + Math.min(300000, 30000 * 2 ** (pref.essais - 5));
+        savePref(); input.value = ""; go.disabled = false;
+        er.textContent = "Code incorrect." + (pref.essais >= 3 ? " Si tu l'as oublié, personne ne peut le retrouver : tu peux tout effacer et recommencer, puis restaurer une sauvegarde si tu en as une." : "");
+        tick(); return;
+      }
+      if(!(location.hash || "").replace("#","")) location.hash = "accueil";
+      route();
+    };
+    let armed = false; const f = $app.querySelector("#lk-forgot");
+    f.onclick = async () => { if(!armed){ armed = true; f.textContent = "Sans ton code, tes infos ne peuvent pas être récupérées. Toucher encore pour tout effacer sur ce téléphone (tu pourras restaurer une sauvegarde ensuite)."; return; } await wipeAll(); route(); };
+  }
+  // ---------- NOUVELLE VERSION DES CONDITIONS D'UTILISATION
+  function vCGU(){
+    document.querySelector("nav.tabs").hidden = true;
+    $app.innerHTML = `<section class="hero" style="padding-top:24px"><span class="eyebrow">Mise à jour</span><h1>Les conditions d'utilisation ont changé</h1><p class="lede">Prends le temps de les lire avant de continuer.</p></section>
+      <div class="card"><p class="accept">En continuant à utiliser mon compte local Galère Academy, je déclare avoir pris connaissance et accepter les ${legalLink("cgu", "conditions d'utilisation")} de l'appli.</p><button class="btn" type="button" id="cg-ok">Continuer</button></div>`;
+    $app.querySelector("#cg-ok").onclick = async () => { await saving; const env = envelope(); if(env){ env.cgu = {v:CGU_V, le:new Date().toISOString()}; try{ localStorage.setItem(EK, JSON.stringify(env)); }catch(e){} } route(); };
   }
 
   // ---------- ACCUEIL
   let goBackup = false, regOpen = false;
   function hasData(){ return Object.keys(st.checks||{}).length > 2 || (st.rdv||[]).length > 0 || Object.keys(st.contacts||{}).length > 0 || !!localStorage.getItem("galere-academy-vault"); }
   function bkBanner(){
-    if(!st.onboarded || embedded || !storageOK || !hasData()) return "";
+    if(!ACC() || embedded || !storageOK || !hasData()) return "";
     const day = 86400000, now = Date.now();
     if(st.lastBk && now - st.lastBk < 30*day) return "";
     if(st.bkSnooze && now - st.bkSnooze < 7*day) return "";
     const quand = st.lastBk ? "Ta dernière sauvegarde date de plus d'un mois." : "Tu n'as encore jamais fait de sauvegarde.";
     return `<div class="note" style="border-left-color:var(--c-papiers)">💾 <b>Pense à sauvegarder ton appli.</b> ${quand} Si tu perds ou changes de téléphone, tout ce que tu as noté est perdu. <div class="row" style="margin-top:8px;gap:8px"><a class="btn" href="#kit" id="bk-go" style="padding:8px 14px">Faire ma sauvegarde</a><button class="btn ghost" id="bk-later" type="button" style="padding:8px 14px">Plus tard</button></div></div>`;
   }
+  function alertAge(){ const r = $app.querySelector("#reglages"); if(r) r.insertAdjacentHTML("afterbegin", `<p class="err" role="alert">L'appli est faite pour les 15 ans et plus : cette date n'a pas été enregistrée.</p>`); }
   function vAccueil(){
     const bd = birthdayBanner();
     const m18 = monthsTo18(), ag = ageNow(), compact = !!(st.onboarded || st.prenom);
@@ -941,28 +1148,54 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
       <a class="big-btn" href="#contacts"><div class="lft">${ico("phone","logement")}<div><strong>Numéros et contacts</strong><br><span>Mes numéros (Sécu, CAF, impôts…), les numéros qui sauvent, les partenaires</span></div></div><b class="go">›</b></a>
     </div>
     <div class="card" data-prog="all"></div>
-    <details class="card" id="reglages"${st.loc && !regOpen ? "" : " open"}><summary><b>⚙️ Mes réglages</b> <span class="foot">prénom, date de naissance, ville, taille du texte</span></summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
-    <div class="card" style="box-shadow:none"><span class="eyebrow">Moi</span>
+    <details class="card" id="reglages"${st.loc && !regOpen ? "" : " open"}><summary><b>⚙️ Mes réglages</b> <span class="foot">prénom, date de naissance, ville, code, taille du texte</span></summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+    ${ACC() ? `<div class="card" style="box-shadow:none"><span class="eyebrow">Moi</span>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:700">Mon prénom<input type="text" id="me-prenom" value="${esc(st.prenom||"")}" placeholder="Facultatif" autocomplete="given-name"></label>
       <label style="display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:700">Ma date de naissance<input type="date" id="me-naiss" value="${esc(st.naissance||"")}" style="font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0"></label></div>
-      <span class="foot">${where || "Facultatif : pour te souhaiter ton anniversaire et te dire où tu en es avant tes 18 ans. Reste sur ce téléphone."}</span></div>
-    <div class="card" style="box-shadow:none"><span class="eyebrow">Taille du texte</span><div class="fzrow">${[[1,"A"],[1.15,"A+"],[1.3,"A++"]].map(([v,l])=>`<button type="button" data-fz="${v}" aria-pressed="${(st.fz||1)==v}" style="font-size:${v}rem">${l}</button>`).join("")}</div><span class="foot">Dans chaque fiche, le bouton 🔊 Écouter lit le texte à voix haute.</span></div>
-    <div class="card" style="box-shadow:none"><span class="eyebrow">Compteur de visites</span><label class="chk" style="align-items:center"><input type="checkbox" id="me-skipgc" ${skipGc() ? "checked" : ""}><span>Ne pas compter mes visites</span></label><span class="foot">On compte les visites de façon anonyme, sans cookie, pour savoir si l'appli est utile. Rien de ce que tu notes n'est envoyé. <a href="https://galere-academy.fr/mentions-legales.html#confidentialite">En savoir plus</a></span></div>
+      <span class="foot">${where || "Pour te souhaiter ton anniversaire et te dire où tu en es avant tes 18 ans. Reste sur ce téléphone, chiffré."}</span></div>
+    <div class="card" style="box-shadow:none"><span class="eyebrow">Mon code et ma sécurité</span>
+      <span class="foot">Tes infos sont chiffrées sur ce téléphone avec ton code. L'appli se verrouille toute seule après 5 minutes en arrière-plan ou 15 minutes sans l'utiliser. Pense aussi à verrouiller ton téléphone (code, empreinte ou visage).</span>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="sec-lock">🔒 Verrouiller maintenant</button><button class="btn ghost" type="button" id="sec-chg">Changer mon code</button></div>
+      <form id="sec-form" hidden style="display:grid;gap:10px" novalidate>
+        <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88rem">Mon code actuel<input class="pin lockpin" id="sc-old" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12"></label>
+        ${codeFields("sc-n1", "sc-n2", "Mon nouveau code (6 chiffres ou plus)")}
+        <span class="err" id="sc-err" role="alert"></span>
+        <button class="btn" type="submit">Enregistrer mon nouveau code</button>
+        <span class="foot">Le code du coffre-fort et celui de tes sauvegardes ne changent pas.</span></form>
+      <button class="back" type="button" id="sec-wipe">Tout effacer sur ce téléphone</button></div>` : `<div class="card" style="box-shadow:none"><span class="eyebrow">Moi</span>${needAcc("ton prénom, ta date de naissance et tes infos")}</div>`}
+    <div class="card" style="box-shadow:none"><span class="eyebrow">Taille du texte</span><div class="fzrow">${[[1,"A"],[1.15,"A+"],[1.3,"A++"]].map(([v,l])=>`<button type="button" data-fz="${v}" aria-pressed="${(pref.fz||1)==v}" style="font-size:${v}rem">${l}</button>`).join("")}</div><span class="foot">Dans chaque fiche, le bouton 🔊 Écouter lit le texte à voix haute.</span></div>
+    <div class="card" style="box-shadow:none"><span class="eyebrow">Compteur de visites</span><label class="chk" style="align-items:center"><input type="checkbox" id="me-skipgc" ${skipGc() ? "checked" : ""}><span>Ne pas compter mes visites</span></label><span class="foot">On compte les visites de façon anonyme, sans cookie, pour savoir si l'appli est utile. Rien de ce que tu notes n'est envoyé. ${legalLink("ml", "En savoir plus")}</span></div>
     <div class="card" style="box-shadow:none"><span class="eyebrow">Où j'habite</span>${villeInput("ville0")}${depSelect("dep0")}<span class="foot">${st.loc ? "Tes partenaires les plus proches de " + esc(st.loc.nom) + " sont dans l'onglet Contacts." : "Tape ta ville puis choisis-la dans la liste : l'appli trouvera les partenaires les plus proches."}</span></div>
     </div></details>
     <details class="card"><summary><b>📲 Installer l'appli sur mon téléphone</b></summary><div class="instbox" style="margin-top:10px">${installHtml(isIOS() ? "ios" : "and")}</div></details>
     <div class="card" style="flex-direction:row;align-items:center;gap:14px">${ico("droits","droits",44)}<div><b style="font-family:var(--display)">Créée par des éducs et des ASS</b><br><span class="foot">Une appli pensée par des éducateurs et des assistants de service social de l'ASE, à partir de ce que les jeunes nous demandent vraiment.</span></div></div>
-    <p class="foot">Informations à jour en novembre 2026. Les montants changent chaque année : vérifie sur ameli.fr, caf.fr, impots.gouv.fr ou service-public.fr. Cette appli ne remplace pas ton référent. <a href="https://galere-academy.fr/mentions-legales.html">Mentions légales et confidentialité</a></p>`;
+    <p class="foot">Informations à jour en novembre 2026. Les montants changent chaque année : vérifie sur ameli.fr, caf.fr, impots.gouv.fr ou service-public.fr. Cette appli ne remplace pas ton référent.</p>`;
     renderProg($app.querySelector("[data-prog]")); bindInstall($app);
     const sk = $app.querySelector("#me-skipgc"); if(sk) sk.onchange = () => { try{ if(sk.checked) localStorage.setItem("skipgc","t"); else localStorage.removeItem("skipgc"); }catch(e){} };
-    $app.querySelectorAll("[data-fz]").forEach(b => b.onclick = () => { st.fz = +b.dataset.fz; save(); applyFz(); regOpen = true; vAccueil(); });
+    $app.querySelectorAll("[data-fz]").forEach(b => b.onclick = () => { pref.fz = +b.dataset.fz; savePref(); applyFz(); regOpen = true; vAccueil(); });
     const bkg = $app.querySelector("#bk-go"); if(bkg) bkg.onclick = () => { goBackup = true; };
     const bkl = $app.querySelector("#bk-later"); if(bkl) bkl.onclick = () => { st.bkSnooze = Date.now(); save(); vAccueil(); };
     $app.querySelector("#dep0").addEventListener("change", e => { st.dep = e.target.value; save(); });
     $app.querySelector("#go18").addEventListener("click", () => { openFiche = "droits"; });
     const b18 = $app.querySelector("#bd18"); if(b18) b18.addEventListener("click", () => { openFiche = "droits"; });
-    $app.querySelector("#me-prenom").addEventListener("change", e => { st.prenom = e.target.value.trim(); save(); regOpen = true; vAccueil(); });
-    $app.querySelector("#me-naiss").addEventListener("change", e => { st.naissance = e.target.value; save(); regOpen = true; vAccueil(); });
+    const mp = $app.querySelector("#me-prenom"); if(mp) mp.addEventListener("change", e => { st.prenom = e.target.value.trim(); save(); regOpen = true; vAccueil(); });
+    const mn = $app.querySelector("#me-naiss"); if(mn) mn.addEventListener("change", e => { const a = ageFrom(e.target.value); if(a !== null && a < 15){ e.target.value = st.naissance || ""; alertAge(); return; } st.naissance = e.target.value; save(); regOpen = true; vAccueil(); });
+    // sécurité : verrouiller, changer de code, tout effacer
+    const sl = $app.querySelector("#sec-lock"); if(sl) sl.onclick = () => lockApp();
+    const sc = $app.querySelector("#sec-chg"), sf = $app.querySelector("#sec-form");
+    if(sc && sf){
+      sc.onclick = () => { sf.hidden = !sf.hidden; if(!sf.hidden) sf.querySelector("#sc-old").focus(); };
+      sf.onsubmit = async e => {
+        e.preventDefault();
+        const er = sf.querySelector("#sc-err"), v = id => sf.querySelector(id).value.trim();
+        const pb = checkNewCode(v("#sc-n1"), v("#sc-n2")); if(pb){ er.textContent = pb; return; }
+        er.textContent = "Changement du code…";
+        try{ await changeCode(v("#sc-old"), v("#sc-n1")); }catch(err){ er.textContent = "Ton code actuel n'est pas le bon."; return; }
+        sf.reset(); sf.hidden = true; sc.textContent = "✅ Nouveau code enregistré"; setTimeout(() => { sc.textContent = "Changer mon code"; }, 4000);
+      };
+    }
+    const sw = $app.querySelector("#sec-wipe"); let wArmed = false;
+    if(sw) sw.onclick = async () => { if(!wArmed){ wArmed = true; sw.textContent = "Toucher encore pour tout effacer : tes infos, ton coffre-fort et tes réglages. Ça ne peut pas être annulé."; return; } await wipeAll(); location.hash = ""; route(); };
     if(bd){ const k = "bd-" + new Date().getFullYear(); if(!st[k]){ st[k] = 1; save(); setTimeout(confetti, 300); } }
     attachVille($app.querySelector("#ville0"), $app.querySelector("#ville0-sug"), () => { const s = $app.querySelector("#dep0"); if(s) s.value = st.dep; });
   }
@@ -1163,7 +1396,7 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
       <li>Pour les copies numériques, utilise un vrai coffre sécurisé. Pas la galerie photo de ton téléphone, pas tes messages.</li>
       <li>N'envoie jamais la photo de ta carte d'identité à quelqu'un que tu ne connais pas.</li>
       <li>Tu peux garder une photo de tes papiers dans l'appli : elle est chiffrée avec ton code et ne quitte jamais ton téléphone.</li></ul></div>
-    <div id="vault"></div>
+    ${ACC() ? `<div id="vault"></div>` : needAcc("des photos de tes papiers")}
     <div class="grid">
       <div class="card"><div class="row" style="align-items:center">${ico("droits","droits",40)}<h3>France Identité</h3></div>
         <p>L'appli officielle et gratuite de l'État. Elle met ta carte d'identité et ton permis dans ton téléphone.</p>
@@ -1178,12 +1411,12 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
     <div class="card" data-prog2></div>
     <div class="checks">${GA.coffre.map((t,i)=>checkbox("cf-"+i,t)).join("")}</div>
     <h2 style="margin-top:12px">Mon budget du mois</h2><p class="lede">Remplis avec tes vrais chiffres ou des chiffres inventés. Rien n'est envoyé.</p>
-    <div class="money"><div class="card"><h3>Ce qui rentre</h3>${IN.map((l,i)=>`<div class="fld"><label for="bi${i}">${l}</label><input type="number" inputmode="decimal" min="0" id="bi${i}" data-b="in${i}" value="${b["in"+i]??""}" placeholder="0"></div>`).join("")}</div>
+    ${ACC() ? "" : needAcc("ton budget")}<div class="money"${ACC() ? "" : " hidden"}><div class="card"><h3>Ce qui rentre</h3>${IN.map((l,i)=>`<div class="fld"><label for="bi${i}">${l}</label><input type="number" inputmode="decimal" min="0" id="bi${i}" data-b="in${i}" value="${b["in"+i]??""}" placeholder="0"></div>`).join("")}</div>
     <div class="card"><h3>Ce qui sort</h3>${OUT.map((l,i)=>`<div class="fld"><label for="bo${i}">${l}</label><input type="number" inputmode="decimal" min="0" id="bo${i}" data-b="out${i}" value="${b["out"+i]??""}" placeholder="0"></div>`).join("")}</div></div>
-    <div class="card" id="reste"></div>
-    <div class="row"><button class="btn ghost" id="raz">Effacer mon budget</button></div>
+    <div class="card" id="reste"${ACC() ? "" : " hidden"}></div>
+    <div class="row"${ACC() ? "" : " hidden"}><button class="btn ghost" id="raz">Effacer mon budget</button></div>
     <div class="fhead" data-c="qui" style="margin-top:12px">${ico("kit","qui",52)}<div><span class="eyebrow">Nouveau téléphone ?</span><h2>Ma sauvegarde</h2></div></div>
-    <div class="card" id="backup"></div>`;
+    ${ACC() ? `<div class="card" id="backup"></div>` : needAcc("et sauvegarder tes infos")}`;
     renderProg($app.querySelector("[data-prog]")); bindChecks(); renderCoffre(); renderVault();
     const calc = () => {
       let tin = 0, tout = 0; IN.forEach((l,i)=>tin += +(st.budget["in"+i]||0)); OUT.forEach((l,i)=>tout += +(st.budget["out"+i]||0));
@@ -1247,7 +1480,7 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
       msg.textContent = "Lecture…";
       try{
         const p = await readBackup(await f.text(), code);
-        st = Object.assign({checks:{}, contacts:{}, budget:{}, best:{}}, p.st || {}); save();
+        st = Object.assign(BLANK(), p.st || {}); delete st.fz; delete st.installSeen; save();
         if(p.vault){ try{ localStorage.setItem(VK, JSON.stringify(p.vault)); }catch(err){} }
         if(p.docs && p.docs.length){ await store("readwrite", s => { s.clear(); p.docs.forEach(d => s.put({...d, iv:unb64(d.iv), data:unb64(d.data).buffer, tiv:unb64(d.tiv), thumb:unb64(d.thumb).buffer})); }); }
         vLock(); msg.textContent = "Tout est revenu ! 🎉"; setTimeout(() => { location.hash = "accueil"; route(); }, 900);
@@ -1294,7 +1527,7 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
     if(!meta){
       box.innerHTML = head + `</div>
         <p>Prends en photo ta carte d'identité, ta carte Vitale, ton RIB… pour les avoir toujours sur toi et les montrer à un guichet.</p>
-        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px"><li>Tu choisis un code à 6 chiffres. Sans lui, personne ne peut ouvrir tes papiers, même pas ton référent.</li><li><b>Si tu oublies ton code, tes photos sont perdues.</b> Garde toujours les originaux dans ton classeur.</li><li>Si tu changes de téléphone ou si tu vides ton navigateur, les photos disparaissent aussi.</li></ul>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px"><li>Tu choisis un code à 6 chiffres pour ton coffre (c'est une protection en plus du code de l'appli). Sans lui, personne ne peut ouvrir tes papiers, même pas ton référent.</li><li><b>Si tu oublies ton code, tes photos sont perdues.</b> Garde toujours les originaux dans ton classeur.</li><li>Si tu changes de téléphone ou si tu vides ton navigateur, les photos disparaissent aussi.</li></ul>
         <form id="vcreate" style="display:grid;gap:10px;grid-template-columns:1fr 1fr">
           <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88rem">Mon code (6 chiffres)<input class="pin" id="vp1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" required></label>
           <label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88rem">Je le retape<input class="pin" id="vp2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" required></label>
@@ -1406,9 +1639,9 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
       ["mutuelle","Numéro d'adhérent mutuelle","Sur ta carte de mutuelle","sante"],
       ["permis","Numéro de permis de conduire","Sur ton permis","papiers"]];
     $app.innerHTML = `<div class="fhead" data-c="impots">${ico("impots","impots",52)}<div><span class="eyebrow">Toujours sous la main</span><h2>Mes numéros</h2></div></div>
-    <p class="lede">Les numéros qu'on te demande tout le temps. Ils restent sur ce téléphone et sont masqués : touche « Voir » pour les afficher.</p>
+    <p class="lede">Les numéros qu'on te demande tout le temps. Ils restent sur ce téléphone, chiffrés avec ton code, et sont masqués : touche « Voir » pour les afficher.</p>
     <div class="note"><b>Jamais ici :</b> tes mots de passe, tes codes de carte bancaire ou les codes reçus par SMS. Ceux-là, tu ne les notes nulle part et tu ne les donnes à personne.</div>
-    <div style="display:flex;flex-direction:column;gap:10px">${IDS.map(([k,l,w,c])=>`<div class="card" data-c="${c}" style="gap:6px"><div class="row" style="align-items:center;gap:10px">${ico(c==="emploi"?"emploi":c,c,32)}<label for="id-${k}" style="font-weight:700">${l}</label></div><div class="idrow"><input type="password" autocomplete="off" id="id-${k}" data-id="${k}" value="${esc((st.ids||{})[k]||"")}" placeholder="À compléter" style="font-family:var(--display);letter-spacing:.06em"><button class="btn ghost" type="button" data-show="${k}">Voir</button><button class="btn ghost" type="button" data-copy="${k}">Copier</button></div><span class="foot">Où le trouver : ${w}</span></div>`).join("")}</div>
+    ${ACC() ? "" : needAcc("tes numéros")}<div style="display:flex;flex-direction:column;gap:10px"${ACC() ? "" : " hidden"}>${IDS.map(([k,l,w,c])=>`<div class="card" data-c="${c}" style="gap:6px"><div class="row" style="align-items:center;gap:10px">${ico(c==="emploi"?"emploi":c,c,32)}<label for="id-${k}" style="font-weight:700">${l}</label></div><div class="idrow"><input type="password" autocomplete="off" id="id-${k}" data-id="${k}" value="${esc((st.ids||{})[k]||"")}" placeholder="À compléter" style="font-family:var(--display);letter-spacing:.06em"><button class="btn ghost" type="button" data-show="${k}">Voir</button><button class="btn ghost" type="button" data-copy="${k}">Copier</button></div><span class="foot">Où le trouver : ${w}</span></div>`).join("")}</div>
     <div class="fhead" data-c="logement" style="margin-top:12px">${ico("phone","logement",52)}<div><span class="eyebrow">À enregistrer dans ton téléphone</span><h2>Les numéros qui sauvent</h2></div></div>
     <div class="num">${GA.numeros.map((n,i)=>`<div class="${i<6?"urgent":""}"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
     <h2 style="margin-top:12px">Les partenaires près de chez moi</h2>
@@ -1416,8 +1649,8 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
     ${villeInput("ville")}
     <input class="search" type="search" id="q" placeholder="Chercher : logement, permis, santé…" aria-label="Chercher un partenaire">
     <div class="grid" id="orgs"></div>
-    <h2 style="margin-top:12px">Mes contacts</h2><p class="lede">Note les noms et numéros de tes interlocuteurs. Enregistré sur ce téléphone uniquement.</p>
-    <div class="card">${MINE.map(([i,m])=>`<div class="contact"><b>${m}</b><input type="text" id="cn${i}" data-c="n${i}" placeholder="Nom" value="${esc(st.contacts["n"+i]||"")}" aria-label="${m} : nom"><input type="tel" id="ct${i}" data-c="t${i}" placeholder="Téléphone" value="${esc(st.contacts["t"+i]||"")}" aria-label="${m} : téléphone"></div>`).join("")}</div>`;
+    <h2 style="margin-top:12px">Mes contacts</h2><p class="lede">Note les noms et numéros de tes interlocuteurs. Enregistré sur ce téléphone uniquement, chiffré avec ton code.</p>
+    ${ACC() ? "" : needAcc("tes contacts")}<div class="card"${ACC() ? "" : " hidden"}>${MINE.map(([i,m])=>`<div class="contact"><b>${m}</b><input type="text" id="cn${i}" data-c="n${i}" placeholder="Nom" value="${esc(st.contacts["n"+i]||"")}" aria-label="${m} : nom"><input type="tel" id="ct${i}" data-c="t${i}" placeholder="Téléphone" value="${esc(st.contacts["t"+i]||"")}" aria-label="${m} : téléphone"></div>`).join("")}</div>`;
     const draw = async q => {
       q = (q||"").toLowerCase();
       const box = $app.querySelector("#orgs"); if(!box) return;
@@ -1488,7 +1721,7 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
     <p class="lede">Note tes rendez-vous avec l'adresse, le numéro et les papiers à prendre. Tout reste sur ce téléphone.</p>
     <div class="card"><div class="calhd"><button id="pm" aria-label="Mois précédent">‹</button><h3 style="text-transform:capitalize">${first.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</h3><button id="nm" aria-label="Mois suivant">›</button></div>
       <div class="cal">${["L","M","M","J","V","S","D"].map(x=>`<span class="dn">${x}</span>`).join("")}${cells.map(d=>{const k=isoD(d), rs=byDay[k]||[];return `<button data-day="${k}" class="${d.getMonth()!==m?"out":""} ${k===todayIso()?"today":""} ${k===calSel?"sel":""}" aria-label="${d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}${rs.length?", "+rs.length+" rendez-vous":""}">${d.getDate()}${rs.length?`<span class="dots">${rs.slice(0,3).map(r=>`<i data-c="${typeOf(r.type).c}"></i>`).join("")}</span>`:""}</button>`;}).join("")}</div></div>
-    <button class="btn" id="add">+ Ajouter un rendez-vous${calSel?" le "+new Date(calSel+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):""}</button>
+    ${ACC() ? `<button class="btn" id="add">+ Ajouter un rendez-vous${calSel?" le "+new Date(calSel+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):""}</button>` : needAcc("tes rendez-vous")}
     <div id="formbox"></div>
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3>${calSel?"Le "+new Date(calSel+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"À venir"}</h3>${calSel?`<button class="back" id="all">Voir tout ce qui arrive</button>`:""}</div>
     <div style="display:flex;flex-direction:column;gap:12px">${shown.length?shown.map(rdvCard).join(""):`<div class="help"><span>${calSel?"Rien ce jour-là.":"Aucun rendez-vous à venir."} Ajoute ton prochain rendez-vous : CAF, Mission locale, médecin, visite d'appartement… L'appli te proposera les papiers à prendre.</span></div>`}</div>
@@ -1498,12 +1731,12 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
     $app.querySelector("#nm").onclick = () => { calM = new Date(y, m+1, 1); vAgenda(); };
     $app.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { calSel = calSel === b.dataset.day ? null : b.dataset.day; vAgenda(); });
     const all = $app.querySelector("#all"); if(all) all.onclick = () => { calSel = null; vAgenda(); };
-    $app.querySelector("#add").onclick = () => openForm(null);
+    const addB = $app.querySelector("#add"); if(addB) addB.onclick = () => openForm(null);
     $app.querySelectorAll("[data-rd]").forEach(i => i.addEventListener("change", () => { const r = st.rdv.find(x => x.id === i.dataset.rd); r.docs[+i.dataset.k].ok = i.checked; save(); vAgenda(); }));
     $app.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openForm(st.rdv.find(x => x.id === b.dataset.edit)));
     $app.querySelectorAll("[data-ics]").forEach(b => b.onclick = () => icsRdv(st.rdv.find(x => x.id === b.dataset.ics)));
     $app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { if(b.dataset.armed){ st.rdv = st.rdv.filter(x => x.id !== b.dataset.del); save(); vAgenda(); } else { b.dataset.armed = "1"; b.textContent = "Confirmer la suppression"; } });
-    if(editR !== null) openForm(editR === "new" ? null : st.rdv.find(x=>x.id===editR));
+    if(editR !== null && ACC()) openForm(editR === "new" ? null : st.rdv.find(x=>x.id===editR));
   }
   function openForm(r){
     editR = r ? r.id : "new";
@@ -1570,8 +1803,14 @@ const ico = (k, c, s) => `<span class="ico" data-c="${c||k}" ${s?`style="--s:${s
 
   const VIEWS = {accueil:vAccueil, fiches:vFiches, jeux:vJeux, agenda:vAgenda, kit:vKit, contacts:vContacts};
   function route(){
-    if(!st.installSeen && !standalone() && !st.onboarded && !(st.prenom || st.naissance || st.loc)){ vInstaller(); gc("/app/installer"); return; }
-    if(!st.onboarded && !(st.prenom || st.naissance || st.loc)){ vBienvenue(); gc("/app/bienvenue"); return; }
+    const mb = document.getElementById("modebar"); if(mb) mb.hidden = mode !== "decouverte";
+    if(mode === "locked"){ vVerrou(); gc("/app/verrou"); return; }
+    if(mode === "legacy"){ vBienvenue(); gc("/app/code-nouveau"); return; }
+    if(mode === "new"){
+      if(!pref.installSeen && !standalone()){ vInstaller(); gc("/app/installer"); return; }
+      vBienvenue(); gc("/app/bienvenue"); return;
+    }
+    if(mode === "open"){ const env = envelope(); if(!env || !env.cgu || env.cgu.v !== CGU_V){ vCGU(); return; } }
     document.querySelector("nav.tabs").hidden = false;
     const v = (location.hash||"").replace("#","");
     const name = VIEWS[v] ? v : "accueil";

@@ -2,12 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mentions légales – Galère Academy</title>
 <meta name="description" content="Mentions légales, confidentialité et sources de Galère Academy.">
 <meta name="theme-color" content="#15213b">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script>try{if(window.top!==window.self)document.documentElement.className="embed";}catch(e){document.documentElement.className="embed";}</script>
 <style>
 :root{--bg:#f3f5fa;--surface:#fff;--ink:#15213b;--muted:#56627a;--line:#d9dfeb;--marker:#ffd23f;--accent:#2747c9;
   --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -23,18 +25,21 @@ h2{font-size:22px;font-weight:800;margin-top:10px}
 section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 section p,section ul{margin:8px 0}
 ul{padding-left:20px}
+li{margin:4px 0}
 .muted{color:var(--muted);font-size:15px}
 .back{font-weight:700;text-decoration:none}
+.embed .back,.embed .nav{display:none}
 .opt{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .opt button{border:0;border-radius:12px;padding:11px 16px;font:700 16px var(--body);cursor:pointer;background:var(--ink);color:var(--bg)}
 .opt span{font-weight:700}
+.nav{font-size:15px}
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="./">‹ Retour à Galère Academy</a>
   <h1>Mentions légales et <span class="mk">confidentialité</span></h1>
-  <p class="muted">Mis à jour le 5 novembre 2026.</p>
+  <p class="muted">Mis à jour le 3 décembre 2026. Voir aussi les <a href="cgu.html">conditions d'utilisation</a>.</p>
 
   <section id="editeur">
     <h2>Éditeur du site</h2>
@@ -45,30 +50,50 @@ ul{padding-left:20px}
 
   <section id="hebergeur">
     <h2>Hébergement</h2>
-    <p>Le site est hébergé par <b>GitHub, Inc.</b> (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – <a href="https://github.com">github.com</a>.</p>
+    <p>Le site et l'appli sont hébergés par <b>GitHub, Inc.</b> (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – téléphone : +1 877 448 4820 – <a href="https://github.com">github.com</a>.</p>
     <p>Le nom de domaine est enregistré auprès de Wix.com.</p>
   </section>
 
-  <section id="confidentialite">
-    <h2>Tes données</h2>
-    <p><b>Ce que tu écris dans l'appli reste sur ton téléphone.</b> Ton prénom, ta date de naissance, ta ville, tes rendez-vous, tes cases cochées, tes contacts et les photos du coffre-fort sont enregistrés uniquement sur ton appareil. Ils ne sont envoyés à personne : ni à l'éditeur, ni à l'hébergeur, ni à ton référent, sauf si tu choisis toi-même de partager quelque chose (par exemple ta feuille de route par SMS). Il n'y a pas de compte et pas de serveur qui les stocke.</p>
+  <section id="en-bref">
+    <h2>En bref : ce qui est collecté</h2>
     <ul>
-      <li>Les papiers du coffre-fort sont chiffrés avec ton code (AES-256). Sans ton code, personne ne peut les ouvrir.</li>
-      <li>La sauvegarde est un fichier chiffré que tu crées toi-même et que tu ranges où tu veux.</li>
-      <li>Pour tout effacer : supprime l'appli de ton téléphone, ou efface les données du site dans les réglages de ton navigateur.</li>
+      <li><b>L'éditeur ne reçoit aucune donnée personnelle.</b> Rien de ce que tu écris ou prends en photo dans l'appli n'est remonté ni transmis à l'éditeur, à l'hébergeur ou à ton référent.</li>
+      <li><b>Seules des données techniques de connexion sont traitées</b> quand tu ouvres le site ou l'appli : ton adresse IP, ton type d'appareil et de navigateur, la page ouverte. Elles passent par l'hébergeur (GitHub) et par le compteur de visites (GoatCounter, qui n'enregistre pas ton adresse IP).</li>
+      <li><b>Aucun cookie.</b> Aucun SDK ni traceur d'une autre entreprise : le petit programme du compteur de visites est hébergé sur le site lui-même.</li>
+      <li><b>Aucune synchronisation dans le cloud</b> et aucun compte en ligne.</li>
+      <li><b>Tout le reste reste sur ton appareil</b> : ton prénom, ta date de naissance, ta ville, tes numéros (sécu, CAF, impôts…), tes contacts, tes rendez-vous, ton budget et les photos de tes papiers. Ces infos sont chiffrées avec ton code.</li>
+    </ul>
+  </section>
+
+  <section id="confidentialite">
+    <h2>Tes données dans l'appli</h2>
+    <p><b>Ce que tu écris dans l'appli reste sur ton téléphone (ou ton ordinateur).</b> Il n'y a pas de serveur qui stocke tes infos. Elles ne sont envoyées à personne, sauf si tu choisis toi-même de partager quelque chose (par exemple ta feuille de route par SMS).</p>
+    <ul>
+      <li><b>Ton compte local et ton code.</b> Quand tu crées ton compte local, tu choisis un code (6 chiffres ou plus). Toutes tes infos sont chiffrées avec ce code (AES-256). Sans lui, personne ne peut les lire. Si tu l'oublies, personne ne peut le retrouver : ni l'éditeur, ni ton référent.</li>
+      <li><b>Le verrouillage.</b> L'appli s'ouvre avec ton code. Elle se verrouille toute seule après 5 minutes en arrière-plan ou 15 minutes sans l'utiliser, et tu peux la verrouiller quand tu veux.</li>
+      <li><b>Le coffre-fort.</b> Les photos de tes papiers sont chiffrées avec un deuxième code, celui du coffre.</li>
+      <li><b>La sauvegarde.</b> C'est un fichier chiffré avec un code, que tu crées toi-même et que tu ranges où tu veux.</li>
+      <li><b>Le mode découverte.</b> Sans compte, tu peux lire les fiches et jouer : rien n'est enregistré.</li>
+      <li><b>La mémoire du navigateur.</b> L'appli garde tes infos (chiffrées) dans la mémoire de ton navigateur, appelée « stockage local ». C'est indispensable pour qu'elle fonctionne. Ce n'est pas un cookie, et aucun autre site ne peut y accéder.</li>
+      <li><b>Pour tout effacer</b> : Accueil › Mes réglages › Tout effacer sur ce téléphone. Tu peux aussi supprimer l'appli, ou effacer les données du site dans les réglages de ton navigateur.</li>
       <li>Les liens vers les sites officiels (ameli, CAF, impôts, service-public…) t'emmènent sur ces sites, qui ont leurs propres règles.</li>
     </ul>
+  </section>
+
+  <section id="age">
+    <h2>À partir de 15 ans</h2>
+    <p>Le compte local est réservé aux personnes de 15 ans et plus. L'appli demande ta date de naissance au moment de créer le compte et ne l'accepte pas en dessous de 15 ans. Cette date reste sur ton appareil, chiffrée.</p>
   </section>
 
   <section id="compteur">
     <h2>Le compteur de visites</h2>
     <p>Pour savoir si l'appli est utile, on compte les visites avec <b>GoatCounter</b>, un outil de mesure d'audience. Il ne dépose <b>aucun cookie</b> et n'enregistre rien sur ton téléphone.</p>
     <ul>
-      <li><b>Ce qui est compté :</b> les pages et écrans ouverts, quelques actions (installer l'appli, faire une sauvegarde, ajouter un rendez-vous à l'agenda…), le type d'appareil, le navigateur, le pays et le site d'où tu viens. Jamais ce que tu écris.</li>
+      <li><b>Ce qui est compté :</b> les pages et écrans ouverts, quelques actions (installer l'appli, créer son compte, faire une sauvegarde, ajouter un rendez-vous à l'agenda…), le type d'appareil, le navigateur, le pays et le site d'où tu viens. Jamais ce que tu écris.</li>
       <li><b>Ce qui n'est pas gardé :</b> ton adresse IP n'est pas enregistrée. Les chiffres sont des totaux anonymes : personne ne peut savoir que c'est toi.</li>
       <li><b>Où :</b> serveurs en Allemagne et en Finlande (Hetzner), service exploité depuis l'Irlande.</li>
       <li><b>Combien de temps :</b> 25 mois au maximum, puis les données sont effacées.</li>
-      <li><b>Pourquoi :</b> uniquement pour mesurer la fréquentation et améliorer l'appli (intérêt légitime de l'éditeur). Aucune publicité, aucune revente.</li>
+      <li><b>Pourquoi :</b> uniquement pour mesurer la fréquentation et améliorer l'appli. Base légale : l'intérêt légitime de l'éditeur (article 6.1.f du RGPD). Aucune publicité, aucune revente.</li>
     </ul>
     <div class="opt"><button type="button" id="skip">Ne pas compter mes visites</button><span id="skip-etat" aria-live="polite"></span></div>
     <p class="muted">Ce choix vaut pour ce navigateur. Sur iPhone, l'appli installée sur l'écran d'accueil a son propre réglage : Accueil › Mes réglages › Compteur de visites.</p>
@@ -76,12 +101,19 @@ ul{padding-left:20px}
 
   <section id="hebergement-technique">
     <h2>Ce que voit l'hébergeur</h2>
-    <p>Comme tout site, GitHub reçoit l'adresse IP de ton appareil quand tu ouvres la page, pour l'afficher et la protéger des attaques. Ces données sont traitées par GitHub selon sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>. Les polices d'écriture sont hébergées sur le site lui-même : aucune donnée n'est envoyée à Google.</p>
+    <p>Comme pour tout site, GitHub reçoit l'adresse IP de ton appareil quand tu ouvres une page, pour l'afficher et pour protéger le service contre les attaques. GitHub enregistre ces adresses dans ses journaux de sécurité.</p>
+    <ul>
+      <li><b>Pourquoi :</b> rendre le site accessible et le protéger. Base légale : l'intérêt légitime de l'éditeur (article 6.1.f du RGPD).</li>
+      <li><b>Transfert hors de l'Union européenne :</b> GitHub, Inc. est une entreprise américaine. Elle fait partie des entreprises adhérentes au <b>Data Privacy Framework</b> (cadre de protection des données UE–États-Unis). Le transfert de ton adresse IP vers les États-Unis est encadré par la décision d'adéquation de la Commission européenne du 10 juillet 2023. Pour en savoir plus : <a href="https://www.cnil.fr/sites/cnil/files/2024-07/cepd_dpf_faq_particuliers.pdf">la FAQ du CEPD pour les particuliers</a>.</li>
+      <li><b>Combien de temps :</b> GitHub n'indique pas de durée précise. Sa déclaration de confidentialité (version du 27 avril 2026) dit que les données sont conservées le temps nécessaire à leur finalité, ici la sécurité, et aux obligations légales, puis supprimées ou anonymisées.</li>
+      <li>Les données traitées par GitHub suivent sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>.</li>
+    </ul>
+    <p>Les polices d'écriture et le programme du compteur de visites sont hébergés sur le site lui-même : aucune donnée n'est envoyée à Google ni à un autre service.</p>
   </section>
 
   <section id="droits">
     <h2>Tes droits</h2>
-    <p>Tu peux demander des informations, ou t'opposer au comptage, en écrivant à l'éditeur (adresse plus haut). Comme aucune donnée personnelle n'est conservée, il n'y a rien à te transmettre ni à effacer de notre côté. Tu peux aussi faire une réclamation auprès de la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+    <p>Tu peux demander des informations, ou t'opposer au comptage, en écrivant à l'éditeur (adresse plus haut). Comme l'éditeur ne conserve aucune donnée te concernant, il n'a rien à te transmettre ni à effacer de son côté. Pour les journaux de GitHub, tu peux écrire à GitHub (privacy@github.com). Tu peux aussi faire une réclamation auprès de la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
   </section>
 
   <section id="sources">
@@ -90,6 +122,7 @@ ul{padding-left:20px}
       <li>Adresses des accueils : <a href="https://lannuaire.service-public.gouv.fr">annuaire de Service Public</a> (DILA), données ouvertes sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>, relevées en novembre 2026.</li>
       <li>Liste des communes : <a href="https://geo.api.gouv.fr">geo.api.gouv.fr</a>, sous Licence Ouverte 2.0, relevée en novembre 2026.</li>
       <li>Polices : Bricolage Grotesque et Atkinson Hyperlegible, sous licence SIL Open Font License.</li>
+      <li>Compteur de visites : programme GoatCounter (count.js), sous licence ISC.</li>
       <li>Textes, icônes, jeux et illustrations : créés pour Galère Academy.</li>
     </ul>
     <p class="muted">Les informations sont données à titre général et vérifiées en novembre 2026. Les montants et les règles changent : vérifie toujours sur les sites officiels. Galère Academy ne remplace pas ton référent ni un professionnel du droit.</p>
@@ -99,6 +132,7 @@ ul{padding-left:20px}
     <h2>Accessibilité</h2>
     <p>L'appli propose un texte plus grand et la lecture à voix haute des fiches. Aucun audit d'accessibilité (RGAA) n'a encore été réalisé. Si quelque chose t'empêche d'utiliser l'appli, écris-nous.</p>
   </section>
+  <p class="nav"><a href="cgu.html">Conditions d'utilisation</a> · <a href="./">Retour à Galère Academy</a></p>
 </main>
 <script>
 (function(){
@@ -107,6 +141,8 @@ ul{padding-left:20px}
   function show(){ var s = on(); b.textContent = s ? "Compter de nouveau mes visites" : "Ne pas compter mes visites"; e.textContent = s ? "Tes visites ne sont plus comptées sur ce navigateur." : ""; }
   b.onclick = function(){ try{ if(on()) localStorage.removeItem("skipgc"); else localStorage.setItem("skipgc","t"); }catch(x){} show(); };
   show();
+  // dans l'appli, la page s'ouvre dans un cadre : les liens extérieurs s'ouvrent dans un nouvel onglet
+  if(document.documentElement.className === "embed") document.querySelectorAll('a[href^="http"],a[href^="mailto"]').forEach(function(a){ a.target = "_blank"; a.rel = "noopener"; });
 })();
 </script>
 </body>

@@ -2,10 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://galere-academy.goatcounter.com; media-src 'self' blob:; connect-src 'self' blob: https://galere-academy.goatcounter.com; font-src 'self'; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Galère Academy</title>
 <script>/* appli installée : on va directement dedans */try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)location.replace("app/");}catch(e){}</script>
-<meta name="description" content="L'appli des 17-21 ans pour s'y retrouver dans ses papiers, ses droits et ses rendez-vous. Gratuite, sans compte, tes infos restent sur ton téléphone.">
+<meta name="description" content="L'appli des 17-21 ans pour s'y retrouver dans ses papiers, ses droits et ses rendez-vous. Gratuite, sans inscription en ligne, tes infos restent sur ton téléphone, protégées par ton code.">
 <meta name="theme-color" content="#15213b">
 <link rel="canonical" href="https://galere-academy.fr/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Galère Academy">
 <meta property="og:title" content="Galère Academy">
-<meta property="og:description" content="Les papiers à 18 ans, sans la galère. Gratuit, sans compte.">
+<meta property="og:description" content="Les papiers à 18 ans, sans la galère. Gratuit, sans inscription en ligne.">
 <meta property="og:image" content="https://galere-academy.fr/media/pub.jpg">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -144,7 +145,7 @@ footer b{color:var(--ink)}
 }
 @media (max-width:420px){.prom{grid-template-columns:1fr}.cta .btn{width:100%}}
 </style>
-<script>/* compteur de visites anonyme, sans cookie (GoatCounter) */(function(){if(location.hostname!=="galere-academy.fr")return;try{if(localStorage.getItem("skipgc")==="t")return;}catch(e){}window.gcQ=window.gcQ||[];var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://galere-academy.goatcounter.com/count");s.onload=function(){window.gcFlush=function(){var q=window.gcQ;while(q.length){var x=q.shift();try{window.goatcounter.count(x.event?{path:x.path,title:x.path,event:true}:{path:x.path});}catch(e){}}};window.gcFlush();};document.head.appendChild(s);})();</script>
+<script>/* compteur de visites anonyme, sans cookie (GoatCounter) */(function(){if(location.hostname!=="galere-academy.fr")return;try{if(localStorage.getItem("skipgc")==="t")return;}catch(e){}window.gcQ=window.gcQ||[];var s=document.createElement("script");s.async=true;s.src="/js/count.js";s.setAttribute("data-goatcounter","https://galere-academy.goatcounter.com/count");s.onload=function(){window.gcFlush=function(){var q=window.gcQ;while(q.length){var x=q.shift();try{window.goatcounter.count(x.event?{path:x.path,title:x.path,event:true}:{path:x.path});}catch(e){}}};window.gcFlush();};document.head.appendChild(s);})();</script>
 </head>
 <body>
 
@@ -160,14 +161,14 @@ footer b{color:var(--ink)}
   <div class="confetti" aria-hidden="true" id="conf"></div>
   <div class="wrap">
     <div>
-      <span class="tag">Gratuite · sans compte · pour les 17-21 ans</span>
+      <span class="tag">Gratuite · sans inscription en ligne · pour les 17-21 ans</span>
       <h1>Tes papiers à 18 ans, <span class="mk">sans la galère</span>.</h1>
       <p class="lead">CAF, sécu, impôts, logement, carte d'identité… L'appli t'explique tout, étape par étape, et te dit qui appeler près de chez toi.</p>
       <div class="cta">
         <a class="btn btn-y" href="#installer" data-goatcounter-click="clic-installer-haut">📲 Installer l'appli</a>
         <a class="btn btn-w" href="app/" data-goatcounter-click="clic-ouvrir-sans-installer">Ouvrir sans installer →</a>
       </div>
-      <p class="mini">Tes infos restent sur ton téléphone. Personne d'autre ne les voit.</p>
+      <p class="mini">Tes infos restent sur ton téléphone, protégées par ton code. Personne d'autre ne les voit.</p>
     </div>
     <div class="phone">
       <span class="sticker">1 minute, promis</span>
@@ -241,11 +242,11 @@ footer b{color:var(--ink)}
   <div class="wrap">
     <p class="kicker rv">Nos promesses</p>
     <h2 class="rv">Ton téléphone, tes infos.</h2>
-    <p class="sub rv">Pas de compte à créer, pas de pub. Ce que tu notes ne quitte jamais ton téléphone : on n'a même pas de serveur pour le stocker. On compte seulement les visites, sans cookie et sans savoir qui tu es.</p>
+    <p class="sub rv">Pas d'inscription en ligne, pas de pub. Ton compte reste sur ton téléphone : ce que tu notes est chiffré avec ton code et ne le quitte jamais. On n'a même pas de serveur pour le stocker. On compte seulement les visites, sans cookie et sans savoir qui tu es.</p>
     <div class="prom">
       <div class="pr rv"><div class="e">🆓</div><b>Gratuite</b><span>Pour toujours, sans pub.</span></div>
-      <div class="pr rv"><div class="e">🙅</div><b>Sans compte</b><span>Ni mail, ni mot de passe.</span></div>
-      <div class="pr rv"><div class="e">🔒</div><b>Privée</b><span>Tout reste sur ton téléphone.</span></div>
+      <div class="pr rv"><div class="e">🙅</div><b>Sans inscription</b><span>Ni mail, ni identifiant en ligne.</span></div>
+      <div class="pr rv"><div class="e">🔒</div><b>Privée</b><span>Tout reste sur ton téléphone, sous ton code.</span></div>
       <div class="pr rv"><div class="e">📶</div><b>Hors connexion</b><span>Marche même sans réseau.</span></div>
     </div>
   </div>
@@ -263,6 +264,7 @@ footer b{color:var(--ink)}
           <p class="mini" style="color:var(--muted)">Un clic, et l'icône arrive sur ton écran d'accueil.</p>
         </div>
         <div id="done" class="okmsg" hidden>✅ C'est installé ! Cherche l'icône « Galère Academy » sur ton écran d'accueil.</div>
+        <p class="mini" style="color:var(--muted);margin-top:0">Galère Academy n'est <b>pas sur l'App Store ni sur Google Play</b>. Elle s'ajoute à ton écran d'accueil depuis ton navigateur, sans rien télécharger et sans changer tes réglages de sécurité. Si on te propose un fichier à installer (.apk) au nom de Galère Academy, ce n'est pas nous.</p>
         <div class="tabs" role="tablist">
           <button role="tab" data-t="android" aria-selected="true">🤖 Android</button>
           <button role="tab" data-t="iphone" aria-selected="false">🍎 iPhone</button>
@@ -298,9 +300,9 @@ footer b{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p><b>Galère Academy</b> · Créée par des éducs et des ASS de l'ASE</p>
-    <p>Gratuite, sans pub, sans compte. Tes données restent sur ton appareil.</p>
+    <p>Gratuite, sans pub, sans inscription en ligne. Tes données restent sur ton appareil.</p>
     <p style="font-size:13px">Pour savoir si l'appli est utile, on compte les visites de façon anonyme (GoatCounter : sans cookie, sans adresse IP enregistrée, serveurs en Europe).</p>
-    <p style="font-size:13px"><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
+    <p style="font-size:13px"><a href="cgu.html">Conditions d'utilisation</a> · <a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
   </div>
 </footer>
 
